@@ -30,7 +30,7 @@
       </div>
       <div class="flex items-center gap-3 self-end sm:self-center">
         <div class="bg-rose-50 text-rose-700 px-3 py-1.5 rounded-full text-xs font-bold border border-rose-200">
-          採買進度：<span id="progress-text">0 / 21</span>
+          採買進度：<span id="progress-text">0 / 22</span>
         </div>
         <button onclick="resetAll()" class="text-xs text-slate-400 hover:text-slate-600 underline px-2 py-1">
           重置勾選
@@ -42,7 +42,7 @@
   <!-- 商圈快速跳轉標籤 -->
   <nav class="max-w-4xl mx-auto px-4 pt-4 pb-2 flex flex-wrap gap-2">
     <a href="#sec-hakata" class="px-3 py-1.5 bg-amber-100 text-amber-900 rounded-full text-xs font-bold hover:bg-amber-200 transition">🚉 博多車站商圈 (9)</a>
-    <a href="#sec-tenjin" class="px-3 py-1.5 bg-emerald-100 text-emerald-900 rounded-full text-xs font-bold hover:bg-emerald-200 transition">🛍️ 天神商圈 (4)</a>
+    <a href="#sec-tenjin" class="px-3 py-1.5 bg-emerald-100 text-emerald-900 rounded-full text-xs font-bold hover:bg-emerald-200 transition">🛍️ 天神商圈 (5)</a>
     <a href="#sec-outdoor" class="px-3 py-1.5 bg-orange-100 text-orange-900 rounded-full text-xs font-bold hover:bg-orange-200 transition">🏕️ 露營/雜貨店 (1)</a>
     <a href="#sec-drugstore" class="px-3 py-1.5 bg-sky-100 text-sky-900 rounded-full text-xs font-bold hover:bg-sky-200 transition">💊 大型藥妝店 (4)</a>
     <a href="#sec-konbini" class="px-3 py-1.5 bg-indigo-100 text-indigo-900 rounded-full text-xs font-bold hover:bg-indigo-200 transition">🥛 超商/超市冷藏 (3)</a>
@@ -67,7 +67,7 @@
   </section>
 
   <script>
-    // 商品資料庫（維持第一版 5 大商圈順序，移除未選購的 7-11 蛋黃布丁，共 21 項）
+    // 商品資料庫（維持第一版 5 大商圈順序，加入 AND THE FRIET，共 22 項）
     const sections = [
       {
         id: "sec-hakata",
@@ -225,6 +225,17 @@
             tagColor: "bg-purple-100 text-purple-800",
             query: "クレドポーボーテ ヴォワールコレクチュールn",
             img: "https://tse1.mm.bing.net/th?q=%E3%82%AF%E3%83%AC%E3%83%89%E3%83%9D%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%86+%E3%83%B4%E3%82%A9%E3%83%AF%E3%83%BC%E3%83%AB%E3%82%B3%E3%83%AC%E3%82%AF%E3%83%81%E3%83%A5%E3%83%BC%E3%83%ABn&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "and-the-friet",
+            name: "AND THE FRIET－乾炸薯條禮盒",
+            sub: "DRIED FRIET（含福岡限定明太子美乃滋）",
+            location: "大丸福岡天神店 本館 B2 食品區",
+            note: "★ 推薦必買福岡限定「明太子美乃滋」口味及黑松露鹽、蜂蜜奶油！常溫密封袋裝效期長（約2-3個月），超適合當過年伴手禮。",
+            tag: "福岡限定・過年推",
+            tagColor: "bg-rose-100 text-rose-700",
+            query: "AND THE FRIET DRIED FRIET",
+            img: "https://tse1.mm.bing.net/th?q=AND+THE+FRIET+DRIED+FRIET&w=300&h=300&c=7&rs=1&p=0"
           }
         ]
       },
