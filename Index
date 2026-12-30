@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🇯🇵 福岡終極圖卡購物清單</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #f8fafc;
+    }
+    .checked-card {
+      opacity: 0.55;
+      filter: grayscale(40%);
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <!-- 頂部導覽與進度條 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
+          <span>🇯🇵</span> 福岡終極圖卡購物清單
+        </h1>
+        <p class="text-xs text-slate-500 mt-0.5">點擊卡片可打勾標記已買・點擊「看實拍圖」可一鍵比對實物照片</p>
+      </div>
+      <div class="flex items-center gap-3 self-end sm:self-center">
+        <div class="bg-rose-50 text-rose-700 px-3 py-1.5 rounded-full text-xs font-bold border border-rose-200">
+          採買進度：<span id="progress-text">0 / 22</span>
+        </div>
+        <button onclick="resetAll()" class="text-xs text-slate-400 hover:text-slate-600 underline px-2 py-1">
+          重置勾選
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 商圈快速跳轉標籤 -->
+  <nav class="max-w-4xl mx-auto px-4 pt-4 pb-2 flex flex-wrap gap-2">
+    <a href="#sec-hakata" class="px-3 py-1.5 bg-amber-100 text-amber-900 rounded-full text-xs font-bold hover:bg-amber-200 transition">🚉 博多車站商圈 (9)</a>
+    <a href="#sec-tenjin" class="px-3 py-1.5 bg-emerald-100 text-emerald-900 rounded-full text-xs font-bold hover:bg-emerald-200 transition">🛍️ 天神商圈 (4)</a>
+    <a href="#sec-outdoor" class="px-3 py-1.5 bg-orange-100 text-orange-900 rounded-full text-xs font-bold hover:bg-orange-200 transition">🏕️ 露營/雜貨店 (1)</a>
+    <a href="#sec-drugstore" class="px-3 py-1.5 bg-sky-100 text-sky-900 rounded-full text-xs font-bold hover:bg-sky-200 transition">💊 大型藥妝店 (4)</a>
+    <a href="#sec-konbini" class="px-3 py-1.5 bg-indigo-100 text-indigo-900 rounded-full text-xs font-bold hover:bg-indigo-200 transition">🥛 超商/超市冷藏 (4)</a>
+  </nav>
+
+  <!-- 主內容區塊 -->
+  <main id="list-container" class="max-w-4xl mx-auto px-4 space-y-8 mt-4">
+    <!-- 由 JavaScript 動態渲染圖卡 -->
+  </main>
+
+  <!-- 小寶隨緣挑選區 -->
+  <section class="max-w-4xl mx-auto px-4 mt-8">
+    <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-4 sm:p-5 flex items-start gap-4">
+      <div class="text-3xl">🧸</div>
+      <div>
+        <h3 class="font-bold text-amber-900 text-base">隨緣現場挑選區：小寶的麵包超人玩具</h3>
+        <p class="text-xs sm:text-sm text-amber-800 mt-1 leading-relaxed">
+          不列入固定清單，可帶小寶到 <strong>博多運河城 B1（麵包超人專賣店）</strong>、<strong>LaLaport 福岡（玩具反斗城 / 阿卡將）</strong> 或 <strong>Bic Camera 玩具樓層</strong> 現場親自挑選！
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // 商品資料庫（包含內嵌 SVG 包裝外觀圖示 + 一鍵實拍搜尋連結）
+    const sections = [
+      {
+        id: "sec-hakata",
+        title: "一、博多車站商圈（DEITOS / 博多阪急 / 博多銘品藏）",
+        subtitle: "伴手禮與限定調味料一級戰區，建議排在回程前一天或最後一天一站掃齊",
+        badgeColor: "bg-amber-600",
+        items: [
+          {
+            id: "kayanoya-hakata",
+            name: "茅乃舍－博多限定 あごだし",
+            sub: "雙重飛魚高湯包（2,268日圓）",
+            location: "博多DEITOS / 阪急B1 / 天神岩田屋 / 機場",
+            note: "★ 台灣買不到！烤飛魚＋飛魚乾雙重鮮味，煮火鍋、炊飯、烏龍麵超香。",
+            tag: "福岡限定",
+            tagColor: "bg-rose-100 text-rose-700",
+            query: "博多限定 茅乃舎 あごだし",
+            img: "https://tse1.mm.bing.net/th?q=%E5%8D%9A%E5%A4%9A%E9%99%90%E5%AE%9A+%E8%8C%85%E4%B9%83%E8%88%8D+%E3%81%82%E3%81%94%E3%81%A0%E3%81%97&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "kayanoya-ago",
+            name: "茅乃舍－烤飛魚高湯包",
+            sub: "招牌經典款（茅乃舎だし）",
+            location: "博多DEITOS / 阪急B1 / 天神岩田屋",
+            note: "烤飛魚＋鰹魚、沙丁魚與昆布。適合味噌湯、關東煮，或拆開當炒菜炒飯調味。",
+            tag: "經典必買",
+            tagColor: "bg-amber-100 text-amber-800",
+            query: "茅乃舎だし 焼きあご入",
+            img: "https://tse1.mm.bing.net/th?q=%E8%8C%85%E4%B9%83%E8%88%8D%E3%81%A0%E3%81%97+%E7%84%BC%E3%81%8D%E3%81%82%E3%81%94%E5%85%A5+30%E8%A2%8B&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "kayanoya-shiitake",
+            name: "茅乃舍－椎茸高湯包",
+            sub: "國產香菇與舞菇（椎茸だし）",
+            location: "博多DEITOS / 阪急B1 / 天神岩田屋",
+            note: "淺棕色袋身，濃郁菇類香氣。適合玉子燒、水餃內餡、義大利麵或剪開拌青菜。",
+            tag: "常溫",
+            tagColor: "bg-slate-100 text-slate-700",
+            query: "茅乃舎 椎茸だし",
+            img: "https://tse1.mm.bing.net/th?q=%E8%8C%85%E4%B9%83%E8%88%8D+%E6%A4%8E%E8%8C%B8%E3%81%A0%E3%81%97&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "kayanoya-chicken",
+            name: "茅乃舍－雞高湯包",
+            sub: "煙燻雞肉＋干貝生薑（鶏だし）",
+            location: "博多DEITOS / 阪急B1 / 天神岩田屋",
+            note: "鵝黃色袋身，帶中式雞湯香氣。適合香菇雞肉粥、雞湯麵、炒高麗菜、麻婆豆腐。",
+            tag: "常溫",
+            tagColor: "bg-slate-100 text-slate-700",
+            query: "茅乃舎 鶏だし",
+            img: "https://tse1.mm.bing.net/th?q=%E8%8C%85%E4%B9%83%E8%88%8D+%E9%B6%8F%E3%81%A0%E3%81%97&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "kayanoya-chawanmushi",
+            name: "茅乃舍－茶碗蒸調理包",
+            sub: "冷凍乾燥塊（茶碗蒸しのもと）",
+            location: "博多DEITOS / 阪急B1 / 天神岩田屋",
+            note: "白色長條袋，內含湯葉、香菇、三葉，加雞蛋與溫水蒸熟即可。",
+            tag: "常溫",
+            tagColor: "bg-slate-100 text-slate-700",
+            query: "茅乃舎 茶碗蒸しのもと",
+            img: "https://tse1.mm.bing.net/th?q=%E8%8C%85%E4%B9%83%E8%88%8D+%E8%8C%B6%E7%A2%97%E8%92%B8%E3%81%97%E3%81%AE%E3%82%82%E3%81%A8&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "shimamoto-mentai",
+            name: "島本－明太子美乃滋（原味）",
+            sub: "國產無色素生明太子醬",
+            location: "博多阪急 B1 / 博多站前直營店",
+            note: "⚠️ 需冷藏（可加購保冷袋約12hr），屬膏狀物【務必放托運行李】！",
+            tag: "需冷藏・托運",
+            tagColor: "bg-blue-100 text-blue-800",
+            query: "島本 めんたいマヨネーズ",
+            img: "https://tse1.mm.bing.net/th?q=%E5%B3%B6%E6%9C%AC+%E3%82%81%E3%82%93%E3%81%9F%E3%81%84%E3%83%9E%E3%83%A8%E3%83%8D%E3%83%BC%E3%82%BA&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "kokuneko",
+            name: "KOKUNEKO－黑糖奶油貓舌餅",
+            sub: "コクウマラングドシャ（黑貓盒）",
+            location: "博多車站 DEITOS（みやげもん市場）",
+            note: "橘底黑貓外盒＋貓掌印餅乾，鎖定這款即可（9入1,458円 / 18入2,916円）。",
+            tag: "常溫伴手禮",
+            tagColor: "bg-emerald-100 text-emerald-800",
+            query: "KOKUNEKO コクウマラングドシャ",
+            img: "https://tse1.mm.bing.net/th?q=KOKUNEKO+%E3%82%B3%E3%82%AF%E3%82%A6%E3%83%9E%E3%83%A9%E3%83%B3%E3%82%B0%E3%83%89%E3%82%B7%E3%83%A3&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "umamicha",
+            name: "Pâtisserie Ichiryu 旨味茶夾心餅",
+            sub: "The Umamicha Premium MILKY SAND",
+            location: "博多銘品藏（可免稅） / 大丸天神B2",
+            note: "銀色鐵盒＋黑綠雙色腰封，濃厚福岡八女茶曲奇＋抹茶鮮奶油夾心。",
+            tag: "常溫伴手禮",
+            tagColor: "bg-emerald-100 text-emerald-800",
+            query: "The Umamicha Premium MILKY SAND",
+            img: "https://tse1.mm.bing.net/th?q=The+Umamicha+Premium+MILKY+SAND&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "jiichiro",
+            name: "治一郎－布丁 ＆ 年輪蛋糕",
+            sub: "治一郎のプリン / バウムクーヘン",
+            location: "博多DEITOS / 福岡PARCO B1 / 大丸B2",
+            note: "⚠️ 布丁需冷藏且效期僅3天（建議當地吃）；年輪蛋糕濕潤免配水、可常溫帶回。",
+            tag: "布丁當地吃",
+            tagColor: "bg-amber-100 text-amber-800",
+            query: "治一郎 プリン バウムクーヘン",
+            img: "https://tse1.mm.bing.net/th?q=%E6%B2%BB%E4%B8%80%E9%83%8E+%E3%83%90%E3%82%A6%E3%83%A0%E3%82%AF%E3%83%BC%E3%83%98%E3%83%B3+%E3%83%97%E3%83%AA%E3%83%B3&w=300&h=300&c=7&rs=1&p=0"
+          }
+        ]
+      },
+      {
+        id: "sec-tenjin",
+        title: "二、天神商圈（天神地下街 / 無印良品旗艦店 / 百貨專櫃）",
+        subtitle: "逛街順路掃貨區，現炸地瓜條建議早上或中午先買",
+        badgeColor: "bg-emerald-600",
+        items: [
+          {
+            id: "imoya-kinjiro",
+            name: "芋屋金次郎－現炸地瓜條",
+            sub: "揚げたて芋けんぴ（高知70年老店）",
+            location: "福岡天神地下街 東11番街（近天神南站）",
+            note: "現炸出爐香脆不黏牙，下午常賣完建議早點去；另有常溫包裝款可帶回台灣。",
+            tag: "下午易完售",
+            tagColor: "bg-rose-100 text-rose-700",
+            query: "芋屋金次郎 揚げたて芋けんぴ 天神",
+            img: "https://tse1.mm.bing.net/th?q=%E8%8A%8B%E5%B1%8B%E9%87%91%E6%AC%A1%E9%83%8E+%E6%8F%9A%E3%81%92%E3%81%9F%E3%81%A6%E8%8A%8B%E3%81%91%E3%82%93%E3%81%B4&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "muji-grill",
+            name: "無印良品－微波烤盤",
+            sub: "レンジで焼き料理 グリルプレート",
+            location: "無印良品 天神大名旗艦店 / 博多運河城",
+            note: "微波10分鐘內就能煎出焦香雞腿排，完全無油煙、好清洗。",
+            tag: "居家神物",
+            tagColor: "bg-stone-200 text-stone-800",
+            query: "無印良品 レンジで焼き料理 グリルプレート",
+            img: "https://tse1.mm.bing.net/th?q=%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81+%E3%83%AC%E3%83%B3%E3%82%B8%E3%81%A7%E7%84%BC%E3%81%8D%E6%96%99%E7%90%86+%E3%82%B0%E3%83%AA%E3%83%AB%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "muji-nail",
+            name: "無印良品－指緣油(橘) ＆ 甘皮油(黃)",
+            sub: "ネイルケアオイル ＆ 甘皮ケアオイル",
+            location: "無印良品 美妝保養區（建議大店）",
+            note: "旋轉筆刷設計不油膩！黃管軟化甲根硬皮角質、橘管日常保濕防肉刺。",
+            tag: "易缺貨熱賣",
+            tagColor: "bg-orange-100 text-orange-800",
+            query: "無印良品 ネイルケアオイル 甘皮ケアオイル",
+            img: "https://tse1.mm.bing.net/th?q=%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81+%E3%83%8D%E3%82%A4%E3%83%AB%E3%82%B1%E3%82%A2%E3%82%AA%E3%82%A4%E3%83%AB+%E7%94%98%E7%9A%AE%E3%82%B1%E3%82%A2%E3%82%AA%E3%82%A4%E3%83%AB&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "cle-de-peau",
+            name: "肌膚之鑰－光采無瑕妝前凝霜",
+            sub: "ヴォワールコレクチュールn（長管隔離）",
+            location: "天神岩田屋 / 大丸天神 / 福岡機場免稅店",
+            note: "偽素顏神級妝前乳，在機場免稅店買最划算（有時有雙入組）。",
+            tag: "專櫃免稅",
+            tagColor: "bg-purple-100 text-purple-800",
+            query: "クレドポーボーテ ヴォワールコレクチュールn",
+            img: "https://tse1.mm.bing.net/th?q=%E3%82%AF%E3%83%AC%E3%83%89%E3%83%9D%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%86+%E3%83%B4%E3%82%A9%E3%83%AF%E3%83%BC%E3%83%AB%E3%82%B3%E3%83%AC%E3%82%AF%E3%83%81%E3%83%A5%E3%83%BC%E3%83%ABn&w=300&h=300&c=7&rs=1&p=0"
+          }
+        ]
+      },
+      {
+        id: "sec-outdoor",
+        title: "三、戶外露營店 / 大型雜貨店（LOFT / Hands / Alpen）",
+        subtitle: "尋找福岡縣限定版萬能調味料",
+        badgeColor: "bg-orange-600",
+        items: [
+          {
+            id: "horinishi-mentai",
+            name: "堀西萬能香料粉－福岡限定明太子",
+            sub: "アウトドアスパイス ほりにし 辛子明太子",
+            location: "Alpen Outdoors / 好日山莊 / 天神LOFT / Hands",
+            note: "露營神級萬能粉福岡限定版！灑煎肉、炒飯、義大利麵超搭（常溫粉末可放托運）。",
+            tag: "福岡限定",
+            tagColor: "bg-rose-100 text-rose-700",
+            query: "ほりにし 辛子明太子 福岡限定",
+            img: "https://tse1.mm.bing.net/th?q=%E3%81%BB%E3%82%8A%E3%81%AB%E3%81%97+%E8%BE%9B%E5%AD%90%E6%98%8E%E5%A4%AA%E5%AD%90&w=300&h=300&c=7&rs=1&p=0"
+          }
+        ]
+      },
+      {
+        id: "sec-drugstore",
+        title: "四、大型藥妝店（松本清 / 大國藥妝 / 唐吉訶德）",
+        subtitle: "常備藥與高價差開架專櫃保養，滿額記得辦免稅",
+        badgeColor: "bg-sky-600",
+        items: [
+          {
+            id: "elixir-gold",
+            name: "怡麗絲爾－彈潤多效美肌乳 SP+",
+            sub: "デーケアレボリューション SP+（小金管）",
+            location: "松本清 / 大國藥妝 / 唐吉訶德",
+            note: "保濕＋防曬＋妝前乳三合一，日本藥妝店購入價差超大、適合囤貨。",
+            tag: "高價差必囤",
+            tagColor: "bg-amber-100 text-amber-800",
+            query: "エリクシール デーケアレボリューション SP",
+            img: "https://tse1.mm.bing.net/th?q=%E3%82%A8%E3%83%AA%E3%82%AF%E3%82%B7%E3%83%BC%E3%83%AB+%E3%83%87%E3%83%BC%E3%82%B1%E3%82%A2%E3%83%AC%E3%83%9C%E3%83%AA%E3%83%A5%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3+SP&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "biofermin-powder",
+            name: "新表飛鳴 S 細粒（粉狀）",
+            sub: "新ビオフェルミンS細粒（45g）",
+            location: "各大藥妝店腸胃藥區",
+            note: "粉狀益生菌好入口，大人小孩全家都能吃，補貨必備。",
+            tag: "常備藥",
+            tagColor: "bg-sky-100 text-sky-800",
+            query: "新ビオフェルミンS細粒 45g",
+            img: "https://tse1.mm.bing.net/th?q=%E6%96%B0%E3%83%93%E3%82%AA%E3%83%95%E3%82%A7%E3%83%AB%E3%83%9F%E3%83%B3S%E7%B4%B0%E7%B2%92+45g&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "heel-stick",
+            name: "小林製藥－腳跟保濕修護棒",
+            sub: "なめらかかと スティック",
+            location: "各大藥妝店足部護理區",
+            note: "含橄欖油與角鯊烷，旋轉棒狀塗腳跟手肘完全不沾手，睡前擦超滋潤。",
+            tag: "不沾手神物",
+            tagColor: "bg-pink-100 text-pink-800",
+            query: "なめらかかと スティック 小林製薬",
+            img: "https://tse1.mm.bing.net/th?q=%E3%81%AA%E3%82%81%E3%82%89%E3%81%8B%E3%81%8B%E3%81%A8+%E3%82%B9%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF+%E5%B0%8F%E6%9E%97%E8%A3%BD%E8%96%AC&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "muhi-s",
+            name: "池田模範堂－液體無比止癢液 50ml",
+            sub: "液体ムヒS（藍色盒裝）",
+            location: "各大藥妝店蚊蟲止癢區",
+            note: "海綿頭設計不沾手，清涼消炎止癢超快（現場可一併比對白色款/小黑蚊適用款）。",
+            tag: "常備藥",
+            tagColor: "bg-sky-100 text-sky-800",
+            query: "液体ムヒS 50ml",
+            img: "https://tse1.mm.bing.net/th?q=%E6%B6%B2%E4%BD%93%E3%83%A0%E3%83%92S+50ml&w=300&h=300&c=7&rs=1&p=0"
+          }
+        ]
+      },
+      {
+        id: "sec-konbini",
+        title: "五、日本超商 ＆ 超市冷藏櫃（飯店宵夜 ＆ 帶回提醒）",
+        subtitle: "⚠️ 蛋奶布丁不可帶回台灣；市售滅菌優格/優酪乳須放托運＋保冷袋",
+        badgeColor: "bg-indigo-600",
+        items: [
+          {
+            id: "ohayo-pudding",
+            name: "OHAYO 澤西牛乳布丁",
+            sub: "ジャージー牛乳プリン（白金蓋）",
+            location: "7-11 / Lawson / FamilyMart 超商",
+            note: "⚠️ 蛋奶布丁【不可帶回台灣】，請在福岡飯店冰箱囤貨當每天宵夜吃光！",
+            tag: "限當地吃",
+            tagColor: "bg-rose-100 text-rose-700",
+            query: "OHAYO ジャージー牛乳プリン",
+            img: "https://tse1.mm.bing.net/th?q=OHAYO+%E3%82%B8%E3%83%A3%E3%83%BC%E3%82%B8%E3%83%BC%E7%89%9B%E4%B9%B3%E3%83%97%E3%83%AA%E3%83%B3&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "711-pudding",
+            name: "7-11 濃郁蛋黃布丁",
+            sub: "黄身ここちプリン（棕色蓋子）",
+            location: "日本 7-11 便利商店限定",
+            note: "⚠️ 蛋香超濃郁＋微苦焦糖，同樣為蛋製品【僅限日本當地享用】。",
+            tag: "限當地吃",
+            tagColor: "bg-rose-100 text-rose-700",
+            query: "セブンイレブン 黄身ここちプリン",
+            img: "https://tse1.mm.bing.net/th?q=%E3%82%BB%E3%83%96%E3%83%B3%E3%82%A4%E3%83%AC%E3%83%96%E3%83%B3+%E9%BB%84%E8%BA%AB%E3%81%93%E3%81%93%E3%81%A1%E3%83%97%E3%83%AA%E3%83%B3&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "yasuda-yogurt",
+            name: "安田優酪乳 150g",
+            sub: "ヤスダヨーグルト（濃郁生乳87%）",
+            location: "超商 / 百貨超市 / 一般超市",
+            note: "濃醇像融化的香草冰淇淋！市售滅菌包裝【可放托運＋保冷袋帶回台灣】。",
+            tag: "可托運帶回",
+            tagColor: "bg-blue-100 text-blue-800",
+            query: "ヤスダヨーグルト 150g",
+            img: "https://tse1.mm.bing.net/th?q=%E3%83%A4%E3%82%B9%E3%83%80%E3%83%A8%E3%83%BC%E3%82%B0%E3%83%AB%E3%83%88+150g&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "yuda-yogurt",
+            name: "YUDA 湯田優格（鋁箔袋裝）",
+            sub: "湯田ヨーグルト（加糖原味 / 無糖）",
+            location: "日本大型超市（Sunny / AEON / LOPIA / 西友）",
+            note: "口感如麻糬般Q彈濃郁！原味滅菌款【可放托運＋保冷袋帶回】（勿買新鮮水果塊款）。",
+            tag: "可托運帶回",
+            tagColor: "bg-blue-100 text-blue-800",
+            query: "湯田ヨーグルト",
+            img: "https://tse1.mm.bing.net/th?q=%E6%B9%AF%E7%94%B0%E3%83%A8%E3%83%BC%E3%82%B0%E3%83%AB%E3%83%88+800g&w=300&h=300&c=7&rs=1&p=0"
+          }
+        ]
+      }
+    ];
+
+    // 讀取已勾選狀態
+    let checkedItems = JSON.parse(localStorage.getItem('fukuoka_checked_v1') || '{}');
+
+    function renderList() {
+      const container = document.getElementById('list-container');
+      container.innerHTML = '';
+
+      let total = 0;
+      let checkedCount = 0;
+
+      sections.forEach(sec => {
+        const secEl = document.createElement('section');
+        secEl.id = sec.id;
+        secEl.className = 'scroll-mt-20';
+
+        let cardsHtml = '';
+        sec.items.forEach(item => {
+          total++;
+          const isChecked = !!checkedItems[item.id];
+          if (isChecked) checkedCount++;
+
+          const googleImgUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.query)}`;
+
+          cardsHtml += `
+            <div id="card-${item.id}" onclick="toggleItem('${item.id}')"
+              class="cursor-pointer bg-white rounded-2xl border ${isChecked ? 'border-slate-200 checked-card' : 'border-slate-200/90 hover:border-amber-400 shadow-sm hover:shadow-md'} transition-all p-3.5 flex gap-3.5 items-center relative">
+              
+              <!-- 左側真實商品實物照片（點擊可放大檢視） -->
+              <div onclick="event.stopPropagation(); openZoom('${item.img}', '${item.name}')"
+                class="w-28 h-32 shrink-0 bg-white rounded-xl border border-slate-200 overflow-hidden flex items-center justify-center relative group">
+                <img src="${item.img}" alt="${item.name}" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/300x300/f1f5f9/475569?text=' + encodeURIComponent('${item.name.slice(0,6)}');"
+                  class="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-200" />
+                <span class="absolute bottom-1 right-1 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded opacity-80 group-hover:opacity-100">🔍 放大</span>
+              </div>
+
+              <!-- 右側商品資訊 -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold ${item.tagColor}">
+                    ${item.tag}
+                  </span>
+                  <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${isChecked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 bg-white'}">
+                    ${isChecked ? '✓' : ''}
+                  </div>
+                </div>
+
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base mt-1 leading-snug ${isChecked ? 'line-through text-slate-500' : ''}">
+                  ${item.name}
+                </h3>
+                <p class="text-xs text-slate-500 font-medium">${item.sub}</p>
+
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  ${item.note}
+                </p>
+
+                <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <span class="text-[11px] text-slate-500">📍 ${item.location}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        secEl.innerHTML = `
+          <div class="mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-6 rounded-full ${sec.badgeColor}"></span>
+              <h2 class="text-lg sm:text-xl font-black text-slate-900">${sec.title}</h2>
+            </div>
+            <p class="text-xs text-slate-500 mt-1 ml-4">${sec.subtitle}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${cardsHtml}
+          </div>
+        `;
+
+        container.appendChild(secEl);
+      });
+
+      document.getElementById('progress-text').innerText = `${checkedCount} / ${total}`;
+    }
+
+    function toggleItem(id) {
+      checkedItems[id] = !checkedItems[id];
+      localStorage.setItem('fukuoka_checked_v1', JSON.stringify(checkedItems));
+      renderList();
+    }
+
+    function resetAll() {
+      checkedItems = {};
+      localStorage.removeItem('fukuoka_checked_v1');
+      renderList();
+    }
+
+    function openZoom(imgSrc, title) {
+      const modal = document.getElementById('zoom-modal');
+      document.getElementById('zoom-img').src = imgSrc;
+      document.getElementById('zoom-title').innerText = title;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeZoom() {
+      const modal = document.getElementById('zoom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    renderList();
+  </script>
+
+  <!-- 點擊照片放大燈箱 -->
+  <div id="zoom-modal" onclick="closeZoom()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-sm w-full p-4 shadow-2xl text-center">
+      <div class="w-full h-72 bg-slate-50 rounded-xl flex items-center justify-center overflow-hidden border border-slate-200">
+        <img id="zoom-img" src="" alt="" class="max-w-full max-h-full object-contain" />
+      </div>
+      <h4 id="zoom-title" class="font-bold text-slate-900 mt-3 text-base"></h4>
+      <button onclick="closeZoom()" class="mt-3 w-full py-2.5 bg-slate-900 text-white rounded-xl text-sm font-bold hover:bg-slate-700 transition">
+        關閉預覽
+      </button>
+    </div>
+  </div>
+</body>
+</html>
