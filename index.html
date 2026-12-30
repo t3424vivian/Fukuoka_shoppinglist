@@ -26,11 +26,11 @@
         <h1 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
           <span>🇯🇵</span> 福岡終極圖卡購物清單
         </h1>
-        <p class="text-xs text-slate-500 mt-0.5">點擊卡片可打勾標記已買・點擊「看實拍圖」可一鍵比對實物照片</p>
+        <p class="text-xs text-slate-500 mt-0.5">點擊卡片打勾・點擊「📷 換圖」可直接上傳你相簿裡的實拍照片</p>
       </div>
       <div class="flex items-center gap-3 self-end sm:self-center">
         <div class="bg-rose-50 text-rose-700 px-3 py-1.5 rounded-full text-xs font-bold border border-rose-200">
-          採買進度：<span id="progress-text">0 / 22</span>
+          採買進度：<span id="progress-text">0 / 21</span>
         </div>
         <button onclick="resetAll()" class="text-xs text-slate-400 hover:text-slate-600 underline px-2 py-1">
           重置勾選
@@ -45,7 +45,7 @@
     <a href="#sec-tenjin" class="px-3 py-1.5 bg-emerald-100 text-emerald-900 rounded-full text-xs font-bold hover:bg-emerald-200 transition">🛍️ 天神商圈 (4)</a>
     <a href="#sec-outdoor" class="px-3 py-1.5 bg-orange-100 text-orange-900 rounded-full text-xs font-bold hover:bg-orange-200 transition">🏕️ 露營/雜貨店 (1)</a>
     <a href="#sec-drugstore" class="px-3 py-1.5 bg-sky-100 text-sky-900 rounded-full text-xs font-bold hover:bg-sky-200 transition">💊 大型藥妝店 (4)</a>
-    <a href="#sec-konbini" class="px-3 py-1.5 bg-indigo-100 text-indigo-900 rounded-full text-xs font-bold hover:bg-indigo-200 transition">🥛 超商/超市冷藏 (4)</a>
+    <a href="#sec-konbini" class="px-3 py-1.5 bg-indigo-100 text-indigo-900 rounded-full text-xs font-bold hover:bg-indigo-200 transition">🥛 超商/超市冷藏 (3)</a>
   </nav>
 
   <!-- 主內容區塊 -->
@@ -67,7 +67,7 @@
   </section>
 
   <script>
-    // 商品資料庫（包含內嵌 SVG 包裝外觀圖示 + 一鍵實拍搜尋連結）
+    // 商品資料庫（維持第一版 5 大商圈順序，移除未選購的 7-11 蛋黃布丁，共 21 項）
     const sections = [
       {
         id: "sec-hakata",
@@ -117,7 +117,7 @@
             tag: "常溫",
             tagColor: "bg-slate-100 text-slate-700",
             query: "茅乃舎 鶏だし",
-            img: "https://tse1.mm.bing.net/th?q=%E8%8C%85%E4%B9%83%E8%88%8D+%E9%B6%8F%E3%81%A0%E3%81%97&w=300&h=300&c=7&rs=1&p=0"
+            img: "./chicken.png"
           },
           {
             id: "kayanoya-chawanmushi",
@@ -161,7 +161,37 @@
             tag: "常溫伴手禮",
             tagColor: "bg-emerald-100 text-emerald-800",
             query: "The Umamicha Premium MILKY SAND",
-            img: "https://tse1.mm.bing.net/th?q=The+Umamicha+Premium+MILKY+SAND&w=300&h=300&c=7&rs=1&p=0"
+            img: "./micha.jpg"
+          },
+          {
+            id: "jiichiro",
+            name: "治一郎－布丁 ＆ 年輪蛋糕",
+            sub: "治一郎のプリン / バウムクーヘン",
+            location: "博多DEITOS / 福岡PARCO B1 / 大丸B2",
+            note: "⚠️ 布丁需冷藏且效期僅3天（建議當地吃）；年輪蛋糕濕潤免配水、可常溫帶回。",
+            tag: "布丁當地吃",
+            tagColor: "bg-amber-100 text-amber-800",
+            query: "治一郎 プリン バウムクーヘン",
+            img: "./pudding.png"
+          }
+        ]
+      },
+      {
+        id: "sec-tenjin",
+        title: "二、天神商圈（天神地下街 / 無印良品旗艦店 / 百貨專櫃）",
+        subtitle: "逛街順路掃貨區，現炸地瓜條建議早上或中午先買",
+        badgeColor: "bg-emerald-600",
+        items: [
+          {
+            id: "imoya-kinjiro",
+            name: "芋屋金次郎－現炸地瓜條",
+            sub: "揚げたて芋けんぴ（高知70年老店）",
+            location: "福岡天神地下街 東11番街（近天神南站）",
+            note: "現炸出爐香脆不黏牙，下午常賣完建議早點去；另有常溫包裝款可帶回台灣。",
+            tag: "下午易完售",
+            tagColor: "bg-rose-100 text-rose-700",
+            query: "芋屋金次郎 揚げたて芋けんぴ 天神",
+            img: "./taro.jpg"
           },
           {
             id: "jiichiro",
@@ -213,7 +243,7 @@
             tag: "易缺貨熱賣",
             tagColor: "bg-orange-100 text-orange-800",
             query: "無印良品 ネイルケアオイル 甘皮ケアオイル",
-            img: "https://tse1.mm.bing.net/th?q=%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81+%E3%83%8D%E3%82%A4%E3%83%AB%E3%82%B1%E3%82%A2%E3%82%AA%E3%82%A4%E3%83%AB+%E7%94%98%E7%9A%AE%E3%82%B1%E3%82%A2%E3%82%AA%E3%82%A4%E3%83%AB&w=300&h=300&c=7&rs=1&p=0"
+            img: "./nail.jpg"
           },
           {
             id: "cle-de-peau",
@@ -243,7 +273,7 @@
             tag: "福岡限定",
             tagColor: "bg-rose-100 text-rose-700",
             query: "ほりにし 辛子明太子 福岡限定",
-            img: "https://tse1.mm.bing.net/th?q=%E3%81%BB%E3%82%8A%E3%81%AB%E3%81%97+%E8%BE%9B%E5%AD%90%E6%98%8E%E5%A4%AA%E5%AD%90&w=300&h=300&c=7&rs=1&p=0"
+            img: "./powder.jpg"
           }
         ]
       },
@@ -314,18 +344,7 @@
             tag: "限當地吃",
             tagColor: "bg-rose-100 text-rose-700",
             query: "OHAYO ジャージー牛乳プリン",
-            img: "https://tse1.mm.bing.net/th?q=OHAYO+%E3%82%B8%E3%83%A3%E3%83%BC%E3%82%B8%E3%83%BC%E7%89%9B%E4%B9%B3%E3%83%97%E3%83%AA%E3%83%B3&w=300&h=300&c=7&rs=1&p=0"
-          },
-          {
-            id: "711-pudding",
-            name: "7-11 濃郁蛋黃布丁",
-            sub: "黄身ここちプリン（棕色蓋子）",
-            location: "日本 7-11 便利商店限定",
-            note: "⚠️ 蛋香超濃郁＋微苦焦糖，同樣為蛋製品【僅限日本當地享用】。",
-            tag: "限當地吃",
-            tagColor: "bg-rose-100 text-rose-700",
-            query: "セブンイレブン 黄身ここちプリン",
-            img: "https://tse1.mm.bing.net/th?q=%E3%82%BB%E3%83%96%E3%83%B3%E3%82%A4%E3%83%AC%E3%83%96%E3%83%B3+%E9%BB%84%E8%BA%AB%E3%81%93%E3%81%93%E3%81%A1%E3%83%97%E3%83%AA%E3%83%B3&w=300&h=300&c=7&rs=1&p=0"
+            img: "./milkpudding.png"
           },
           {
             id: "yasuda-yogurt",
@@ -353,8 +372,9 @@
       }
     ];
 
-    // 讀取已勾選狀態
+    // 讀取已勾選狀態與自訂圖片
     let checkedItems = JSON.parse(localStorage.getItem('fukuoka_checked_v1') || '{}');
+    let customImages = JSON.parse(localStorage.getItem('fukuoka_custom_imgs_v1') || '{}');
 
     function renderList() {
       const container = document.getElementById('list-container');
@@ -374,19 +394,27 @@
           const isChecked = !!checkedItems[item.id];
           if (isChecked) checkedCount++;
 
+          const displayImg = customImages[item.id] || item.img;
           const googleImgUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.query)}`;
 
           cardsHtml += `
             <div id="card-${item.id}" onclick="toggleItem('${item.id}')"
               class="cursor-pointer bg-white rounded-2xl border ${isChecked ? 'border-slate-200 checked-card' : 'border-slate-200/90 hover:border-amber-400 shadow-sm hover:shadow-md'} transition-all p-3.5 flex gap-3.5 items-center relative">
               
-              <!-- 左側真實商品實物照片（點擊可放大檢視） -->
-              <div onclick="event.stopPropagation(); openZoom('${item.img}', '${item.name}')"
-                class="w-28 h-32 shrink-0 bg-white rounded-xl border border-slate-200 overflow-hidden flex items-center justify-center relative group">
-                <img src="${item.img}" alt="${item.name}" loading="lazy"
-                  onerror="this.onerror=null; this.src='https://placehold.co/300x300/f1f5f9/475569?text=' + encodeURIComponent('${item.name.slice(0,6)}');"
-                  class="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-200" />
-                <span class="absolute bottom-1 right-1 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded opacity-80 group-hover:opacity-100">🔍 放大</span>
+              <!-- 左側真實商品實物照片（點擊可放大檢視）＋ 換成我的圖按鈕 -->
+              <div class="flex flex-col items-center gap-1.5 shrink-0">
+                <div onclick="event.stopPropagation(); openZoom('${item.id}', '${item.name}')"
+                  class="w-28 h-28 shrink-0 bg-white rounded-xl border border-slate-200 overflow-hidden flex items-center justify-center relative group">
+                  <img src="${displayImg}" alt="${item.name}" loading="lazy"
+                    onerror="this.onerror=null; this.src='https://placehold.co/300x300/f1f5f9/475569?text=' + encodeURIComponent('${item.name.slice(0,6)}');"
+                    class="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-200" />
+                  <span class="absolute bottom-1 right-1 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded opacity-80 group-hover:opacity-100">🔍 放大</span>
+                </div>
+                <label onclick="event.stopPropagation()"
+                  class="cursor-pointer w-28 text-center py-1 px-1.5 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 text-[10px] font-bold border border-slate-200 transition">
+                  📷 換成我的圖
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadCustomImg(event, '${item.id}')" />
+                </label>
               </div>
 
               <!-- 右側商品資訊 -->
@@ -442,15 +470,64 @@
       renderList();
     }
 
+    function uploadCustomImg(event, id) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxSize = 400;
+          let width = img.width;
+          let height = img.height;
+          if (width > height) {
+            if (width > maxSize) {
+              height *= maxSize / width;
+              width = maxSize;
+            }
+          } else {
+            if (height > maxSize) {
+              width *= maxSize / height;
+              height = maxSize;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          customImages[id] = dataUrl;
+          try {
+            localStorage.setItem('fukuoka_custom_imgs_v1', JSON.stringify(customImages));
+          } catch (err) {
+            console.warn('圖片儲存空間已滿，僅暫存於目前頁面', err);
+          }
+          renderList();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
     function resetAll() {
       checkedItems = {};
       localStorage.removeItem('fukuoka_checked_v1');
       renderList();
     }
 
-    function openZoom(imgSrc, title) {
+    function getItemImgById(id) {
+      if (customImages[id]) return customImages[id];
+      for (const sec of sections) {
+        const found = sec.items.find(i => i.id === id);
+        if (found) return found.img;
+      }
+      return '';
+    }
+
+    function openZoom(id, title) {
       const modal = document.getElementById('zoom-modal');
-      document.getElementById('zoom-img').src = imgSrc;
+      document.getElementById('zoom-img').src = getItemImgById(id);
       document.getElementById('zoom-title').innerText = title;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
