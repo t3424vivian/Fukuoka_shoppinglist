@@ -141,7 +141,7 @@
             note: "紫色袋（炸茄子，4食入）＋黃色袋（四種野菜，4食入），熱水沖泡即食超方便。",
             tag: "👥 純代購",
             tagColor: "bg-violet-100 text-violet-800",
-            defaultProxy: "Soph 各1包（紫炸茄子×1、黃四種野菜×1）",
+            defaultProxy: "Soph +1（紫炸茄子×1、黃四種野菜×1）",
             query: "茅乃舎 揚げ茄子の味噌汁 四種の野菜の味噌汁",
             img: "./miso.jpg"
           },
@@ -268,7 +268,7 @@
             note: "露營神級萬能粉福岡限定版！灑煎肉、炒飯、義大利麵超搭（常溫粉末可放托運）。",
             tag: "福岡限定",
             tagColor: "bg-rose-100 text-rose-700",
-            defaultProxy: "自留 + Soph ×1",
+            defaultProxy: "Soph +1",
             query: "ほりにし 辛子明太子 福岡限定",
             img: "./powder.jpg"
           }
@@ -299,7 +299,7 @@
             note: "粉狀益生菌好入口，大人小孩全家都能吃，補貨必備。",
             tag: "常備藥",
             tagColor: "bg-sky-100 text-sky-800",
-            defaultProxy: "自留 + Soph ×1",
+            defaultProxy: "Soph +1",
             query: "新ビオフェルミンS細粒 45g",
             img: "https://tse1.mm.bing.net/th?q=%E6%96%B0%E3%83%93%E3%82%AA%E3%83%95%E3%82%A7%E3%83%AB%E3%83%9F%E3%83%B3S%E7%B4%B0%E7%B2%92+45g&w=300&h=300&c=7&rs=1&p=0"
           },
@@ -656,12 +656,12 @@
     <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl">
       <h4 class="font-black text-slate-900 text-base flex items-center gap-1.5">🙋‍♀️ 編輯代購數量與對象</h4>
       <p id="proxy-modal-title" class="text-xs text-slate-500 mt-1"></p>
-      <input id="proxy-input" type="text" placeholder="例如：自留 + Soph ×1（留空即清除標記）"
+      <input id="proxy-input" type="text" placeholder="例如：自留 + Soph +1（留空即清除標記）"
         onkeydown="if(event.key==='Enter') saveProxyNote()"
         class="mt-3 w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-violet-500" />
       <div class="mt-2 flex flex-wrap gap-1.5">
-        <button type="button" onclick="document.getElementById('proxy-input').value='自留 + Soph ×1'" class="text-[11px] px-2 py-1 rounded-lg bg-violet-50 text-violet-700 hover:bg-violet-100">自留 + Soph ×1</button>
-        <button type="button" onclick="document.getElementById('proxy-input').value='Soph ×1'" class="text-[11px] px-2 py-1 rounded-lg bg-violet-50 text-violet-700 hover:bg-violet-100">Soph ×1</button>
+        <button type="button" onclick="document.getElementById('proxy-input').value='自留 + Soph +1'" class="text-[11px] px-2 py-1 rounded-lg bg-violet-50 text-violet-700 hover:bg-violet-100">自留 + Soph ×1</button>
+        <button type="button" onclick="document.getElementById('proxy-input').value='Soph +1'" class="text-[11px] px-2 py-1 rounded-lg bg-violet-50 text-violet-700 hover:bg-violet-100">Soph +1</button>
         <button type="button" onclick="document.getElementById('proxy-input').value=''" class="text-[11px] px-2 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">清除</button>
       </div>
       <div class="mt-4 flex gap-2">
