@@ -29,8 +29,11 @@
         <p class="text-xs text-slate-500 mt-0.5">點擊卡片打勾・點擊「📷 換圖」可直接上傳你相簿裡的實拍照片</p>
       </div>
       <div class="flex items-center gap-3 self-end sm:self-center">
+        <button id="filter-proxy-btn" onclick="toggleProxyFilter()" class="px-3 py-1.5 rounded-full text-xs font-bold border border-violet-200 bg-violet-50 text-violet-700 hover:bg-violet-100 transition">
+          👥 只看代購 (<span id="proxy-count">0</span>)
+        </button>
         <div class="bg-rose-50 text-rose-700 px-3 py-1.5 rounded-full text-xs font-bold border border-rose-200">
-          採買進度：<span id="progress-text">0 / 22</span>
+          採買進度：<span id="progress-text">0 / 23</span>
         </div>
         <button onclick="resetAll()" class="text-xs text-slate-400 hover:text-slate-600 underline px-2 py-1">
           重置勾選
@@ -41,7 +44,7 @@
 
   <!-- 商圈快速跳轉標籤 -->
   <nav class="max-w-4xl mx-auto px-4 pt-4 pb-2 flex flex-wrap gap-2">
-    <a href="#sec-hakata" class="px-3 py-1.5 bg-amber-100 text-amber-900 rounded-full text-xs font-bold hover:bg-amber-200 transition">🚉 博多車站商圈 (9)</a>
+    <a href="#sec-hakata" class="px-3 py-1.5 bg-amber-100 text-amber-900 rounded-full text-xs font-bold hover:bg-amber-200 transition">🚉 博多車站商圈 (10)</a>
     <a href="#sec-tenjin" class="px-3 py-1.5 bg-emerald-100 text-emerald-900 rounded-full text-xs font-bold hover:bg-emerald-200 transition">🛍️ 天神商圈 (5)</a>
     <a href="#sec-outdoor" class="px-3 py-1.5 bg-orange-100 text-orange-900 rounded-full text-xs font-bold hover:bg-orange-200 transition">🏕️ 露營/雜貨店 (1)</a>
     <a href="#sec-drugstore" class="px-3 py-1.5 bg-sky-100 text-sky-900 rounded-full text-xs font-bold hover:bg-sky-200 transition">💊 大型藥妝店 (4)</a>
@@ -129,6 +132,18 @@
             tagColor: "bg-slate-100 text-slate-700",
             query: "茅乃舎 茶碗蒸しのもと",
             img: "https://tse1.mm.bing.net/th?q=%E8%8C%85%E4%B9%83%E8%88%8D+%E8%8C%B6%E7%A2%97%E8%92%B8%E3%81%97%E3%81%AE%E3%82%82%E3%81%A8&w=300&h=300&c=7&rs=1&p=0"
+          },
+          {
+            id: "kayanoya-miso-soup",
+            name: "茅乃舍－冷凍乾燥味噌湯（炸茄子／四種野菜）",
+            sub: "揚げ茄子の味噌汁(紫) ＆ 四種の野菜の味噌汁(黃)",
+            location: "博多DEITOS / 阪急B1 / 天神岩田屋",
+            note: "紫色袋（炸茄子，4食入）＋黃色袋（四種野菜，4食入），熱水沖泡即食超方便。",
+            tag: "👥 純代購",
+            tagColor: "bg-violet-100 text-violet-800",
+            defaultProxy: "Soph 各1包（紫炸茄子×1、黃四種野菜×1）",
+            query: "茅乃舎 揚げ茄子の味噌汁 四種の野菜の味噌汁",
+            img: "./miso.jpg"
           },
           {
             id: "shimamoto-mentai",
@@ -253,6 +268,7 @@
             note: "露營神級萬能粉福岡限定版！灑煎肉、炒飯、義大利麵超搭（常溫粉末可放托運）。",
             tag: "福岡限定",
             tagColor: "bg-rose-100 text-rose-700",
+            defaultProxy: "自留 + Soph ×1",
             query: "ほりにし 辛子明太子 福岡限定",
             img: "./powder.jpg"
           }
@@ -283,6 +299,7 @@
             note: "粉狀益生菌好入口，大人小孩全家都能吃，補貨必備。",
             tag: "常備藥",
             tagColor: "bg-sky-100 text-sky-800",
+            defaultProxy: "自留 + Soph ×1",
             query: "新ビオフェルミンS細粒 45g",
             img: "https://tse1.mm.bing.net/th?q=%E6%96%B0%E3%83%93%E3%82%AA%E3%83%95%E3%82%A7%E3%83%AB%E3%83%9F%E3%83%B3S%E7%B4%B0%E7%B2%92+45g&w=300&h=300&c=7&rs=1&p=0"
           },
@@ -356,6 +373,26 @@
     // 讀取已勾選狀態與自訂圖片
     let checkedItems = JSON.parse(localStorage.getItem('fukuoka_checked_v1') || '{}');
     let customImages = JSON.parse(localStorage.getItem('fukuoka_custom_imgs_v1') || '{}');
+    let proxyNotes = JSON.parse(localStorage.getItem('fukuoka_proxy_notes_v1') || '{}');
+    let showOnlyProxy = false;
+
+    function getProxyText(item) {
+      if (proxyNotes[item.id] !== undefined) return proxyNotes[item.id];
+      return item.defaultProxy || '';
+    }
+
+    function toggleProxyFilter() {
+      showOnlyProxy = !showOnlyProxy;
+      const btn = document.getElementById('filter-proxy-btn');
+      if (showOnlyProxy) {
+        btn.classList.remove('bg-violet-50', 'text-violet-700');
+        btn.classList.add('bg-violet-600', 'text-white');
+      } else {
+        btn.classList.add('bg-violet-50', 'text-violet-700');
+        btn.classList.remove('bg-violet-600', 'text-white');
+      }
+      renderList();
+    }
 
     function renderList() {
       const container = document.getElementById('list-container');
@@ -363,6 +400,7 @@
 
       let total = 0;
       let checkedCount = 0;
+      let proxyCount = 0;
 
       sections.forEach(sec => {
         const secEl = document.createElement('section');
@@ -375,12 +413,16 @@
           const isChecked = !!checkedItems[item.id];
           if (isChecked) checkedCount++;
 
+          const proxyText = getProxyText(item);
+          if (proxyText) proxyCount++;
+          if (showOnlyProxy && !proxyText) return;
+
           const displayImg = customImages[item.id] || item.img;
           const googleImgUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.query)}`;
 
           cardsHtml += `
             <div id="card-${item.id}" onclick="toggleItem('${item.id}')"
-              class="cursor-pointer bg-white rounded-2xl border ${isChecked ? 'border-slate-200 checked-card' : 'border-slate-200/90 hover:border-amber-400 shadow-sm hover:shadow-md'} transition-all p-3.5 flex gap-3.5 items-center relative">
+              class="cursor-pointer bg-white rounded-2xl border ${isChecked ? 'border-slate-200 checked-card' : proxyText ? 'border-violet-300 shadow-sm hover:shadow-md' : 'border-slate-200/90 hover:border-amber-400 shadow-sm hover:shadow-md'} transition-all p-3.5 flex gap-3.5 items-center relative">
               
               <!-- 左側真實商品實物照片（點擊可放大檢視）＋ 換成我的圖按鈕 -->
               <div class="flex flex-col items-center gap-1.5 shrink-0">
@@ -401,9 +443,15 @@
               <!-- 右側商品資訊 -->
               <div class="flex-1 min-w-0">
                 <div class="flex items-start justify-between gap-2">
-                  <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold ${item.tagColor}">
-                    ${item.tag}
-                  </span>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold ${item.tagColor}">
+                      ${item.tag}
+                    </span>
+                    <button onclick="event.stopPropagation(); openProxyModal('${item.id}', '${item.name}')"
+                      class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold border transition ${proxyText ? 'bg-violet-600 text-white border-violet-600 hover:bg-violet-700' : 'bg-slate-50 text-slate-500 border-slate-200 hover:border-violet-300 hover:text-violet-700'}">
+                      ${proxyText ? '🙋‍♀️ ' + proxyText : '＋ 代購備註'}
+                    </button>
+                  </div>
                   <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${isChecked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 bg-white'}">
                     ${isChecked ? '✓' : ''}
                   </div>
@@ -426,11 +474,20 @@
           `;
         });
 
+        if (showOnlyProxy && !cardsHtml) return;
+
         secEl.innerHTML = `
           <div class="mb-3">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-6 rounded-full ${sec.badgeColor}"></span>
-              <h2 class="text-lg sm:text-xl font-black text-slate-900">${sec.title}</h2>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-6 rounded-full ${sec.badgeColor}"></span>
+                <h2 class="text-lg sm:text-xl font-black text-slate-900">${sec.title}</h2>
+              </div>
+              ${sec.id === 'sec-hakata' ? `
+                <button onclick="openKayanoyaGuide()" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-full text-xs font-bold transition shadow-sm">
+                  📖 茅乃舍全系列中文對照表
+                </button>
+              ` : ''}
             </div>
             <p class="text-xs text-slate-500 mt-1 ml-4">${sec.subtitle}</p>
           </div>
@@ -443,6 +500,7 @@
       });
 
       document.getElementById('progress-text').innerText = `${checkedCount} / ${total}`;
+      document.getElementById('proxy-count').innerText = proxyCount;
     }
 
     function toggleItem(id) {
@@ -520,8 +578,98 @@
       modal.classList.remove('flex');
     }
 
+    let currentProxyId = null;
+    function openProxyModal(id, title) {
+      currentProxyId = id;
+      document.getElementById('proxy-modal-title').innerText = title;
+      const item = sections.flatMap(s => s.items).find(i => i.id === id);
+      document.getElementById('proxy-input').value = getProxyText(item);
+      const modal = document.getElementById('proxy-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('proxy-input').focus(), 50);
+    }
+
+    function saveProxyNote() {
+      if (!currentProxyId) return;
+      const val = document.getElementById('proxy-input').value.trim();
+      proxyNotes[currentProxyId] = val;
+      localStorage.setItem('fukuoka_proxy_notes_v1', JSON.stringify(proxyNotes));
+      closeProxyModal();
+      renderList();
+    }
+
+    function closeProxyModal() {
+      const modal = document.getElementById('proxy-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      currentProxyId = null;
+    }
+
+    function openKayanoyaGuide() {
+      const modal = document.getElementById('kayanoya-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeKayanoyaGuide() {
+      const modal = document.getElementById('kayanoya-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     renderList();
   </script>
+
+  <!-- 茅乃舍全系列中文對照表彈窗 -->
+  <div id="kayanoya-modal" onclick="closeKayanoyaGuide()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-3 sm:p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-amber-50 border-b border-amber-200 flex items-center justify-between shrink-0">
+        <div>
+          <h4 class="font-black text-amber-950 text-base">📖 茅乃舍全系列中文對照表</h4>
+          <p class="text-[11px] text-amber-800">現場逛街快速對照用・點擊圖片可單獨放大檢視</p>
+        </div>
+        <button onclick="closeKayanoyaGuide()" class="w-8 h-8 rounded-full bg-white text-slate-500 hover:text-slate-900 border border-slate-200 font-bold flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-3 sm:p-4 overflow-y-auto space-y-4 bg-slate-50">
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="px-3 py-2 bg-amber-50/70 border-b border-amber-100 text-xs font-bold text-amber-900">第 1 頁（高湯包／柚子鹽鍋／生薑鍋）</div>
+          <img src="./kayanoya1.jpg" alt="茅乃舍對照表 1" loading="lazy"
+            onclick="window.open('./kayanoya1.jpg', '_blank')"
+            class="w-full h-auto block cursor-zoom-in" />
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="px-3 py-2 bg-amber-50/70 border-b border-amber-100 text-xs font-bold text-amber-900">第 2 頁（胡麻鍋／極致高湯／咖哩／茶碗蒸／玉子燒／味噌湯）</div>
+          <img src="./kayanoya2.jpg" alt="茅乃舍對照表 2" loading="lazy"
+            onclick="window.open('./kayanoya2.jpg', '_blank')"
+            class="w-full h-auto block cursor-zoom-in" />
+        </div>
+      </div>
+      <div class="p-3 bg-white border-t border-slate-200 shrink-0">
+        <button onclick="closeKayanoyaGuide()" class="w-full py-2.5 bg-slate-900 text-white rounded-xl text-sm font-bold hover:bg-slate-700 transition">關閉對照表</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 代購數量備註編輯視窗 -->
+  <div id="proxy-modal" onclick="closeProxyModal()" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl">
+      <h4 class="font-black text-slate-900 text-base flex items-center gap-1.5">🙋‍♀️ 編輯代購數量與對象</h4>
+      <p id="proxy-modal-title" class="text-xs text-slate-500 mt-1"></p>
+      <input id="proxy-input" type="text" placeholder="例如：自留 + Soph ×1（留空即清除標記）"
+        onkeydown="if(event.key==='Enter') saveProxyNote()"
+        class="mt-3 w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-violet-500" />
+      <div class="mt-2 flex flex-wrap gap-1.5">
+        <button type="button" onclick="document.getElementById('proxy-input').value='自留 + Soph ×1'" class="text-[11px] px-2 py-1 rounded-lg bg-violet-50 text-violet-700 hover:bg-violet-100">自留 + Soph ×1</button>
+        <button type="button" onclick="document.getElementById('proxy-input').value='Soph ×1'" class="text-[11px] px-2 py-1 rounded-lg bg-violet-50 text-violet-700 hover:bg-violet-100">Soph ×1</button>
+        <button type="button" onclick="document.getElementById('proxy-input').value=''" class="text-[11px] px-2 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">清除</button>
+      </div>
+      <div class="mt-4 flex gap-2">
+        <button onclick="closeProxyModal()" class="flex-1 py-2 bg-slate-100 text-slate-700 rounded-xl text-sm font-bold hover:bg-slate-200 transition">取消</button>
+        <button onclick="saveProxyNote()" class="flex-1 py-2 bg-violet-600 text-white rounded-xl text-sm font-bold hover:bg-violet-700 transition">儲存</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 點擊照片放大燈箱 -->
   <div id="zoom-modal" onclick="closeZoom()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
