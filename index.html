@@ -141,7 +141,7 @@
             note: "紫色袋（炸茄子，4食入）＋黃色袋（四種野菜，4食入），熱水沖泡即食超方便。",
             tag: "👥 純代購",
             tagColor: "bg-violet-100 text-violet-800",
-            defaultProxy: "Soph +1",
+            defaultProxy: "Soph 各1包（紫炸茄子×1、黃四種野菜×1）",
             query: "茅乃舎 揚げ茄子の味噌汁 四種の野菜の味噌汁",
             img: "./miso.jpg"
           },
@@ -268,7 +268,7 @@
             note: "露營神級萬能粉福岡限定版！灑煎肉、炒飯、義大利麵超搭（常溫粉末可放托運）。",
             tag: "福岡限定",
             tagColor: "bg-rose-100 text-rose-700",
-            defaultProxy: "Soph +1",
+            defaultProxy: "自留 + Soph ×1",
             query: "ほりにし 辛子明太子 福岡限定",
             img: "./powder.jpg"
           }
@@ -289,7 +289,7 @@
             tag: "高價差必囤",
             tagColor: "bg-amber-100 text-amber-800",
             query: "エリクシール デーケアレボリューション SP",
-            img: "https://tse1.mm.bing.net/th?q=%E3%82%A8%E3%83%AA%E3%82%AF%E3%82%B7%E3%83%BC%E3%83%AB+%E3%83%87%E3%83%BC%E3%82%B1%E3%82%A2%E3%83%AC%E3%83%9C%E3%83%AA%E3%83%A5%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3+SP&w=300&h=300&c=7&rs=1&p=0"
+            img: "./ELIXIR.jpg"
           },
           {
             id: "biofermin-powder",
@@ -299,7 +299,7 @@
             note: "粉狀益生菌好入口，大人小孩全家都能吃，補貨必備。",
             tag: "常備藥",
             tagColor: "bg-sky-100 text-sky-800",
-            defaultProxy: "Soph +1",
+            defaultProxy: "自留 + Soph ×1",
             query: "新ビオフェルミンS細粒 45g",
             img: "https://tse1.mm.bing.net/th?q=%E6%96%B0%E3%83%93%E3%82%AA%E3%83%95%E3%82%A7%E3%83%AB%E3%83%9F%E3%83%B3S%E7%B4%B0%E7%B2%92+45g&w=300&h=300&c=7&rs=1&p=0"
           },
@@ -572,6 +572,15 @@
       modal.classList.add('flex');
     }
 
+    // 新增：直接在頁面內燈箱放大圖片（解決對照表跳出頁面無法返回的問題）
+    function openZoomSrc(src, title) {
+      const modal = document.getElementById('zoom-modal');
+      document.getElementById('zoom-img').src = src;
+      document.getElementById('zoom-title').innerText = title;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
     function closeZoom() {
       const modal = document.getElementById('zoom-modal');
       modal.classList.add('hidden');
@@ -635,13 +644,13 @@
         <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
           <div class="px-3 py-2 bg-amber-50/70 border-b border-amber-100 text-xs font-bold text-amber-900">第 1 頁（高湯包／柚子鹽鍋／生薑鍋）</div>
           <img src="./kayanoya1.jpg" alt="茅乃舍對照表 1" loading="lazy"
-            onclick="window.open('./kayanoya1.jpg', '_blank')"
+            onclick="openZoomSrc('./kayanoya1.jpg', '茅乃舍全系列中文對照表（第 1 頁）')"
             class="w-full h-auto block cursor-zoom-in" />
         </div>
         <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
           <div class="px-3 py-2 bg-amber-50/70 border-b border-amber-100 text-xs font-bold text-amber-900">第 2 頁（胡麻鍋／極致高湯／咖哩／茶碗蒸／玉子燒／味噌湯）</div>
           <img src="./kayanoya2.jpg" alt="茅乃舍對照表 2" loading="lazy"
-            onclick="window.open('./kayanoya2.jpg', '_blank')"
+            onclick="openZoomSrc('./kayanoya2.jpg', '茅乃舍全系列中文對照表（第 2 頁）')"
             class="w-full h-auto block cursor-zoom-in" />
         </div>
       </div>
@@ -656,12 +665,12 @@
     <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl">
       <h4 class="font-black text-slate-900 text-base flex items-center gap-1.5">🙋‍♀️ 編輯代購數量與對象</h4>
       <p id="proxy-modal-title" class="text-xs text-slate-500 mt-1"></p>
-      <input id="proxy-input" type="text" placeholder="例如：自留 + Soph +1（留空即清除標記）"
+      <input id="proxy-input" type="text" placeholder="例如：自留 + Soph ×1（留空即清除標記）"
         onkeydown="if(event.key==='Enter') saveProxyNote()"
         class="mt-3 w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-violet-500" />
       <div class="mt-2 flex flex-wrap gap-1.5">
-        <button type="button" onclick="document.getElementById('proxy-input').value='Soph +1'" class="text-[11px] px-2 py-1 rounded-lg bg-violet-50 text-violet-700 hover:bg-violet-100">自留 + Soph ×1</button>
-        <button type="button" onclick="document.getElementById('proxy-input').value='Soph +1'" class="text-[11px] px-2 py-1 rounded-lg bg-violet-50 text-violet-700 hover:bg-violet-100">Soph +1</button>
+        <button type="button" onclick="document.getElementById('proxy-input').value='自留 + Soph ×1'" class="text-[11px] px-2 py-1 rounded-lg bg-violet-50 text-violet-700 hover:bg-violet-100">自留 + Soph ×1</button>
+        <button type="button" onclick="document.getElementById('proxy-input').value='Soph ×1'" class="text-[11px] px-2 py-1 rounded-lg bg-violet-50 text-violet-700 hover:bg-violet-100">Soph ×1</button>
         <button type="button" onclick="document.getElementById('proxy-input').value=''" class="text-[11px] px-2 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">清除</button>
       </div>
       <div class="mt-4 flex gap-2">
@@ -673,9 +682,9 @@
 
   <!-- 點擊照片放大燈箱 -->
   <div id="zoom-modal" onclick="closeZoom()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-sm w-full p-4 shadow-2xl text-center">
-      <div class="w-full h-72 bg-slate-50 rounded-xl flex items-center justify-center overflow-hidden border border-slate-200">
-        <img id="zoom-img" src="" alt="" class="max-w-full max-h-full object-contain" />
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-3xl w-full p-4 shadow-2xl text-center">
+      <div class="w-full max-h-[70vh] bg-slate-50 rounded-xl flex items-center justify-center overflow-auto border border-slate-200">
+        <img id="zoom-img" src="" alt="" class="max-w-full max-h-[68vh] object-contain" />
       </div>
       <h4 id="zoom-title" class="font-bold text-slate-900 mt-3 text-base"></h4>
       <button onclick="closeZoom()" class="mt-3 w-full py-2.5 bg-slate-900 text-white rounded-xl text-sm font-bold hover:bg-slate-700 transition">
